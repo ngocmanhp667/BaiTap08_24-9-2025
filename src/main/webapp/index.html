@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD API with AJAX</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Category CRUD</h1>
+    <button onclick="getAllCategories()">Get All Categories</button>
+    <div id="categories"></div>
+
+    <h1>Product CRUD</h1>
+    <button onclick="getAllProducts()">Get All Products</button>
+    <div id="products"></div>
+
+    <!-- Form cho add Category (tương tự cho Product, thêm fields và file upload) -->
+    <form id="addCategoryForm" enctype="multipart/form-data">
+        <input type="text" name="categoryName" placeholder="Name">
+        <input type="file" name="icon">
+        <button type="button" onclick="addCategory()">Add Category</button>
+    </form>
+
+    <script>
+        function getAllCategories() {
+            $.ajax({
+                url: '/api/category',
+                type: 'GET',
+                success: function(data) {
+                    $('#categories').html(JSON.stringify(data.body));  // Hiển thị JSON
+                }
+            });
+        }
+
+        function addCategory() {
+            var formData = new FormData($('#addCategoryForm')[0]);
+            $.ajax({
+                url: '/api/category/addCategory',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(data) { alert('Success: ' + data.message); }
+            });
+        }
+
+        // Tương tự cho getAllProducts, addProduct (thêm fields), update, delete
+        // Ví dụ delete: $.ajax({url: '/api/category/deleteCategory?categoryId=1', type: 'DELETE', ...})
+    </script>
+</body>
+</html>
